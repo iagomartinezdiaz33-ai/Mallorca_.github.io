@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mallorca — La Perla del Mediterráneo</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ocean: #1a5c7a;
+    --turquoise: #2bbcd4;
+    --sand: #f5edd8;
+    --terracotta: #c4673a;
+    --olive: #6b7c4d;
+    --cream: #faf8f3;
+    --dark: #1a1a1a;
+    --gold: #c9a84c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(26,26,26,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+  }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #0d3a4e;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 60%, rgba(43,188,212,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(201,168,76,0.12) 0%, transparent 50%),
+      linear-gradient(160deg, #0a2d3e 0%, #1a5c7a 40%, #0e4058 100%);
+  }
+  .hero-wave {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 120px;
+    overflow: hidden;
+  }
+  .hero-wave svg { width: 100%; height: 100%; }
+
+  /* Animated particles */
+  .particles { position: absolute; inset: 0; pointer-events: none; }
+  .particle {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: var(--gold);
+    border-radius: 50%;
+    opacity: 0;
+    animation: float var(--dur) ease-in-out infinite var(--delay);
+  }
+  @keyframes float {
+    0%   { opacity: 0; transform: translateY(0) scale(1); }
+    20%  { opacity: 0.7; }
+    80%  { opacity: 0.4; }
+    100% { opacity: 0; transform: translateY(-120px) scale(0.5); }
+  }
+
+  .hero-content {
+    position: relative;
+    text-align: center;
+    color: white;
+    animation: fadeUp 1.2s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    animation: fadeUp 1.2s 0.2s ease both;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4rem, 10vw, 9rem);
+    font-weight: 300;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.3em;
+    animation: fadeUp 1.2s 0.3s ease both;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--turquoise);
+  }
+  .hero-subtitle {
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.65);
+    text-transform: uppercase;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 1.2s 0.5s ease both;
+  }
+  .hero-btn {
+    display: inline-block;
+    padding: 0.9rem 2.8rem;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: all 0.35s;
+    animation: fadeUp 1.2s 0.7s ease both;
+  }
+  .hero-btn:hover {
+    background: var(--gold);
+    color: var(--dark);
+  }
+
+  /* INTRO */
+  .intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    min-height: 55vh;
+  }
+  .intro-text {
+    background: var(--ocean);
+    color: white;
+    padding: 6rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .intro-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+  .intro-text h2 span { color: var(--turquoise); font-style: italic; }
+  .intro-text p {
+    font-size: 0.88rem;
+    line-height: 1.85;
+    color: rgba(255,255,255,0.75);
+    max-width: 420px;
+  }
+  .intro-visual {
+    background:
+      linear-gradient(135deg, rgba(43,188,212,0.3) 0%, rgba(26,92,122,0.6) 100%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='1' fill='rgba(255,255,255,0.08)'/%3E%3C/svg%3E");
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 8rem;
+    color: rgba(255,255,255,0.08);
+    letter-spacing: -0.05em;
+    overflow: hidden;
+    position: relative;
+  }
+  .intro-visual::after {
+    content: '';
+    position: absolute;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.2);
+    animation: pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { transform: scale(1); opacity: 0.4; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+  }
+  .intro-map-label {
+    position: absolute;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* SECTION TITLES */
+  .section-header {
+    text-align: center;
+    padding: 5rem 2rem 3rem;
+  }
+  .section-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    display: block;
+    margin-bottom: 0.8rem;
+  }
+  .section-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 300;
+    color: var(--ocean);
+    line-height: 1.1;
+  }
+  .section-header h2 em { font-style: italic; color: var(--terracotta); }
+  .section-divider {
+    width: 60px; height: 1px;
+    background: var(--gold);
+    margin: 1.5rem auto 0;
+  }
+
+  /* PLACES GRID */
+  .places {
+    padding: 1rem 3rem 6rem;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+  .places-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .place-card {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    border-radius: 2px;
+  }
+  .place-card.large {
+    grid-column: span 2;
+  }
+  .place-card-inner {
+    height: 360px;
+    position: relative;
+    overflow: hidden;
+  }
+  .place-card.large .place-card-inner { height: 420px; }
+  .place-bg {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.6s ease;
+  }
+  .place-card:hover .place-bg { transform: scale(1.06); }
+  .place-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.1) 60%, transparent 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2rem;
+    color: white;
+  }
+  .place-tag {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .place-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+  .place-card.large .place-name { font-size: 2.4rem; }
+  .place-desc {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.6;
+    max-width: 380px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.4s ease;
+  }
+  .place-card:hover .place-desc { opacity: 1; transform: translateY(0); }
+
+  /* Color backgrounds for cards */
+  .bg-palma    { background: linear-gradient(135deg, #1a5c7a, #0e4058); }
+  .bg-tramunt  { background: linear-gradient(135deg, #4a7c3f, #2d5a27); }
+  .bg-cala     { background: linear-gradient(135deg, #2bbcd4, #1a5c7a); }
+  .bg-valldemo { background: linear-gradient(135deg, #c4673a, #8a3f1e); }
+  .bg-forment  { background: linear-gradient(135deg, #6b7c4d, #4a5c30); }
+  .bg-alcudia  { background: linear-gradient(135deg, #c9a84c, #8a6a1e); }
+
+  /* Decorative emoji overlays on cards */
+  .card-deco {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 7rem;
+    opacity: 0.12;
+    user-select: none;
+    transition: opacity 0.4s, transform 0.4s;
+  }
+  .place-card:hover .card-deco { opacity: 0.05; transform: scale(1.1); }
+
+  /* EXPERIENCES */
+  .experiences {
+    background: var(--ocean);
+    padding: 5rem 3rem;
+    color: white;
+  }
+  .exp-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+  .exp-item {
+    text-align: center;
+    padding: 2rem 1rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: all 0.35s;
+    position: relative;
+    overflow: hidden;
+  }
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.35s;
+  }
+  .exp-item:hover { background: rgba(255,255,255,0.05); }
+  .exp-item:hover::before { transform: scaleX(1); }
+  .exp-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+  .exp-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    margin-bottom: 0.7rem;
+  }
+  .exp-text { font-size: 0.78rem; color: rgba(255,255,255,0.6); line-height: 1.7; }
+
+  /* GASTRONOMY */
+  .gastro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 60vh;
+  }
+  .gastro-visual {
+    background: linear-gradient(135deg, #c4673a 0%, #8a3f1e 100%);
+    padding: 4rem;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .gastro-visual::before {
+    content: '🫒';
+    position: absolute;
+    font-size: 14rem;
+    opacity: 0.07;
+    right: -2rem;
+    bottom: -2rem;
+  }
+  .gastro-dishes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    position: relative;
+    z-index: 1;
+  }
+  .dish {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 1.2rem;
+    border-radius: 2px;
+    color: white;
+  }
+  .dish-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+  .dish-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    margin-bottom: 0.3rem;
+  }
+  .dish-desc { font-size: 0.7rem; color: rgba(255,255,255,0.7); line-height: 1.5; }
+  .gastro-text {
+    background: var(--sand);
+    padding: 5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .gastro-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--ocean);
+    margin-bottom: 1.2rem;
+    line-height: 1.1;
+  }
+  .gastro-text h2 em { font-style: italic; color: var(--terracotta); }
+  .gastro-text p { font-size: 0.87rem; line-height: 1.85; color: #555; max-width: 420px; }
+
+  /* PRACTICAL INFO */
+  .practical {
+    background: var(--cream);
+    padding: 5rem 3rem;
+  }
+  .practical-grid {
+    max-width: 1100px;
+    margin: 3rem auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .prac-card {
+    background: white;
+    padding: 2.5rem;
+    border-top: 3px solid var(--turquoise);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+    transition: transform 0.3s;
+  }
+  .prac-card:hover { transform: translateY(-4px); }
+  .prac-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .prac-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: var(--ocean);
+    margin-bottom: 0.8rem;
+  }
+  .prac-list { list-style: none; }
+  .prac-list li {
+    font-size: 0.8rem;
+    color: #666;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .prac-list li::before { content: '→'; color: var(--terracotta); font-size: 0.7rem; }
+
+  /* SEASONAL CALENDAR */
+  .seasons {
+    background: var(--dark);
+    padding: 5rem 3rem;
+    color: white;
+  }
+  .seasons-header { color: white; }
+  .seasons-header h2 { color: white; }
+  .season-grid {
+    max-width: 1100px;
+    margin: 3rem auto 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.1);
+  }
+  .season {
+    background: var(--dark);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    transition: background 0.3s;
+  }
+  .season:hover { background: rgba(255,255,255,0.04); }
+  .season-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .season-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    margin-bottom: 0.3rem;
+  }
+  .season-months { font-size: 0.65rem; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; margin-bottom: 1rem; }
+  .season-text { font-size: 0.78rem; color: rgba(255,255,255,0.55); line-height: 1.7; }
+  .season-temp {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.3rem 1rem;
+    border: 1px solid rgba(255,255,255,0.15);
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* FOOTER */
+  footer {
+    background: #0a1a24;
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 3rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+  }
+  footer .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 1rem;
+  }
+  footer p { margin: 0.3rem 0; }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .intro, .gastro { grid-template-columns: 1fr; }
+    .places-grid { grid-template-columns: 1fr 1fr; }
+    .place-card.large { grid-column: span 2; }
+    .exp-grid { grid-template-columns: 1fr 1fr; }
+    .practical-grid { grid-template-columns: 1fr; }
+    .season-grid { grid-template-columns: 1fr 1fr; }
+    .places { padding: 1rem 1.5rem 4rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Mallorca</div>
+  <div class="nav-links">
+    <a href="#lugares">Lugares</a>
+    <a href="#experiencias">Experiencias</a>
+    <a href="#gastronomia">Gastronomía</a>
+    <a href="#practica">Info Práctica</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="particles" id="particles"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Islas Baleares · España</p>
+    <h1>La <em>Perla</em><br>del Mar</h1>
+    <p class="hero-subtitle">Mallorca — Donde el Mediterráneo toca el cielo</p>
+    <a href="#lugares" class="hero-btn">Descubrir la Isla</a>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none" fill="#faf8f3">
+      <path d="M0,60 C360,120 1080,0 1440,60 L1440,120 L0,120 Z"/>
+    </svg>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="intro">
+  <div class="intro-text reveal">
+    <h2>Una isla,<br>mil <span>almas</span></h2>
+    <p>Mallorca es mucho más que playas turquesas. Es una isla de contrastes: montañas imponentes, pueblos medievales, olivos centenarios, cocina de raíces profundas y una luz que ha inspirado a artistas de todo el mundo. Con 3.640 km² de superficie y más de 500 km de costa, cada rincón guarda una sorpresa.</p>
+  </div>
+  <div class="intro-visual">
+    <span class="intro-map-label">38°50'N · 3°01'E</span>
+    MALLORCA
+  </div>
+</section>
+
+<!-- LUGARES -->
+<section id="lugares">
+  <div class="section-header reveal">
+    <span class="section-tag">Imprescindibles</span>
+    <h2>Lugares que <em>enamoran</em></h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="places">
+    <div class="places-grid">
+
+      <!-- Palma -->
+      <div class="place-card large reveal">
+        <div class="place-card-inner">
+          <div class="place-bg bg-palma"></div>
+          <div class="card-deco">⛪</div>
+          <div class="place-overlay">
+            <span class="place-tag">Capital · Ciudad</span>
+            <div class="place-name">Palma de Mallorca</div>
+            <p class="place-desc">La capital es una joya mediterránea con su magnífica Catedral La Seu junto al mar, el Palacio de la Almudaina, las callejuelas del barrio árabe y una vibrante escena cultural y gastronómica. Imprescindible el paseo del Born y el Mercado de Santa Catalina.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tramuntana -->
+      <div class="place-card reveal">
+        <div class="place-card-inner">
+          <div class="place-bg bg-tramunt"></div>
+          <div class="card-deco">⛰️</div>
+          <div class="place-overlay">
+            <span class="place-tag">Patrimonio UNESCO</span>
+            <div class="place-name">Serra de Tramuntana</div>
+            <p class="place-desc">Declarada Patrimonio Mundial, esta cordillera ofrece paisajes espectaculares con pueblos como Valldemossa, Deià y Sóller, rodeados de olivos y limoneros.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cala Mondragó -->
+      <div class="place-card reveal">
+        <div class="place-card-inner">
+          <div class="place-bg bg-cala"></div>
+          <div class="card-deco">🏖️</div>
+          <div class="place-overlay">
+            <span class="place-tag">Parque Natural</span>
+            <div class="place-name">Cala Mondragó</div>
+            <p class="place-desc">Una de las calas más hermosas de la isla, protegida como parque natural. Aguas cristalinas de color esmeralda rodeadas de pinos mediterráneos.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Valldemossa -->
+      <div class="place-card reveal">
+        <div class="place-card-inner">
+          <div class="place-bg bg-valldemo"></div>
+          <div class="card-deco">🌺</div>
+          <div class="place-overlay">
+            <span class="place-tag">Pueblo con encanto</span>
+            <div class="place-name">Valldemossa</div>
+            <p class="place-desc">Considerado uno de los pueblos más bonitos de España. La Real Cartuja, donde vivieron Chopin y George Sand, es su emblema histórico y cultural.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formentor -->
+      <div class="place-card large reveal">
+        <div class="place-card-inner">
+          <div class="place-bg bg-forment"></div>
+          <div class="card-deco">🌅</div>
+          <div class="place-overlay">
+            <span class="place-tag">Norte · Paisaje</span>
+            <div class="place-name">Cap de Formentor</div>
+            <p class="place-desc">El extremo norte de la isla ofrece uno de los miradores más espectaculares del Mediterráneo. La carretera de cornisa hasta el faro es en sí misma una experiencia. Abajo, la playa de Formentor es de postal perfecta con sus aguas turquesas y arena blanca.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alcúdia -->
+      <div class="place-card reveal">
+        <div class="place-card-inner">
+          <div class="place-bg bg-alcudia"></div>
+          <div class="card-deco">🏛️</div>
+          <div class="place-overlay">
+            <span class="place-tag">Historia romana</span>
+            <div class="place-name">Alcúdia</div>
+            <p class="place-desc">Villa amurallada medieval con ruinas de la ciudad romana de Pollentia. Sus playas de aguas poco profundas son ideales para familias.</p>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /places-grid -->
+
+    <!-- More places list -->
+    <div style="margin-top:3rem; display:grid; grid-template-columns:repeat(3,1fr); gap:1rem;" class="reveal">
+      <div style="padding:1.5rem; background:white; border-left:3px solid var(--turquoise);">
+        <strong style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--ocean);">Cuevas del Drach</strong>
+        <p style="font-size:0.78rem;color:#666;margin-top:0.4rem;line-height:1.6;">Un mundo subterráneo de estalactitas y uno de los lagos subterráneos más grandes del mundo, con un concierto de música clásica incluido.</p>
+      </div>
+      <div style="padding:1.5rem; background:white; border-left:3px solid var(--terracotta);">
+        <strong style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--ocean);">Deià</strong>
+        <p style="font-size:0.78rem;color:#666;margin-top:0.4rem;line-height:1.6;">Pintoresco pueblo de artistas y poetas enclavado entre la Tramuntana y el mar. Robert Graves vivió y fue enterrado aquí.</p>
+      </div>
+      <div style="padding:1.5rem; background:white; border-left:3px solid var(--olive);">
+        <strong style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--ocean);">Sóller & Puerto de Sóller</strong>
+        <p style="font-size:0.78rem;color:#666;margin-top:0.4rem;line-height:1.6;">Conectados por un tranvía histórico de 1913, es el valle naranjero por excelencia de Mallorca con un ambiente encantador.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCIAS -->
+<section class="experiences" id="experiencias">
+  <div class="section-header seasons-header reveal">
+    <span class="section-tag" style="color:var(--gold)">Qué hacer</span>
+    <h2 style="color:white;">Experiencias <em style="color:var(--turquoise);">únicas</em></h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="exp-grid">
+    <div class="exp-item reveal">
+      <span class="exp-icon">🤿</span>
+      <div class="exp-title">Buceo & Snorkel</div>
+      <p class="exp-text">Las aguas cristalinas de Mallorca esconden fondos marinos de gran belleza. La reserva marina del norte y las cuevas submarinas son destinos irresistibles para los amantes del buceo.</p>
+    </div>
+    <div class="exp-item reveal">
+      <span class="exp-icon">🚲</span>
+      <div class="exp-title">Cicloturismo</div>
+      <p class="exp-text">Mallorca es el paraíso del ciclismo europeo. Desde los puertos de montaña de la Tramuntana hasta las rutas llanas del interior, la isla tiene rutas para todos los niveles.</p>
+    </div>
+    <div class="exp-item reveal">
+      <span class="exp-icon">⛵</span>
+      <div class="exp-title">Vela & Náutica</div>
+      <p class="exp-text">Alquila un velero o una embarcación y descubre las calas más secretas de la isla solo accesibles por mar. El Mediterráneo mallorquín es un sueño para los navegantes.</p>
+    </div>
+    <div class="exp-item reveal">
+      <span class="exp-icon">🥾</span>
+      <div class="exp-title">Senderismo GR-221</div>
+      <p class="exp-text">La Ruta de Piedra en Seco atraviesa toda la Tramuntana de norte a sur. Un camino espectacular por antiguos senderos de pastores con alojamientos en refugios de montaña.</p>
+    </div>
+    <div class="exp-item reveal">
+      <span class="exp-icon">🧘</span>
+      <div class="exp-title">Wellness & Retiros</div>
+      <p class="exp-text">La isla atrae cada vez más a quienes buscan desconexión. Retiros de yoga, spas de lujo en fincas históricas y tratamientos de bienestar de primer nivel.</p>
+    </div>
+    <div class="exp-item reveal">
+      <span class="exp-icon">🎨</span>
+      <div class="exp-title">Arte & Cultura</div>
+      <p class="exp-text">La Fundación Pilar i Joan Miró, el Es Baluard Museu, el Museu de Mallorca y numerosas galerías en Palma hacen de la isla un destino cultural de primer orden.</p>
+    </div>
+    <div class="exp-item reveal">
+      <span class="exp-icon">🍷</span>
+      <div class="exp-title">Enoturismo</div>
+      <p class="exp-text">La DO Binissalem y las bodegas del Pla i Llevant producen vinos de gran personalidad. Visitas a bodegas centenarias con cata incluida son una experiencia imprescindible.</p>
+    </div>
+    <div class="exp-item reveal">
+      <span class="exp-icon">🌄</span>
+      <div class="exp-title">Miradores & Sunsets</div>
+      <p class="exp-text">El Mirador de Ricardo Roca, el Mirador de Ses Ànimes o el Cap de Ses Salines ofrecen puestas de sol que parecen pintadas. La luz mallorquina es legendaria entre fotógrafos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GASTRONOMIA -->
+<section class="gastro" id="gastronomia">
+  <div class="gastro-visual reveal">
+    <div class="gastro-dishes">
+      <div class="dish">
+        <div class="dish-icon">🥧</div>
+        <div class="dish-name">Ensaïmada</div>
+        <p class="dish-desc">El dulce mallorquín por excelencia. Masa enrollada en espiral, esponjosa y perfecta con café o chocolate.</p>
+      </div>
+      <div class="dish">
+        <div class="dish-icon">🥩</div>
+        <div class="dish-name">Llom amb col</div>
+        <p class="dish-desc">Cerdo envuelto en col con salsa de tomate. Plato de interior con raíces campesinas profundas.</p>
+      </div>
+      <div class="dish">
+        <div class="dish-icon">🫘</div>
+        <div class="dish-name">Frit Mallorquí</div>
+        <p class="dish-desc">Verduras y despojos de cerdo salteados con aceite de oliva. El sabor auténtico de la isla.</p>
+      </div>
+      <div class="dish">
+        <div class="dish-icon">🍞</div>
+        <div class="dish-name">Pa amb oli</div>
+        <p class="dish-desc">Pan artesano con aceite y tomate. Aparentemente simple, es una obra maestra de ingredientes de calidad.</p>
+      </div>
+      <div class="dish">
+        <div class="dish-icon">🐟</div>
+        <div class="dish-name">Tumbet</div>
+        <p class="dish-desc">Lasaña mallorquina de verduras (berenjena, pimiento, patata) en salsa de tomate. Un clásico vegetariano.</p>
+      </div>
+      <div class="dish">
+        <div class="dish-icon">🧁</div>
+        <div class="dish-name">Coca de Trampó</div>
+        <p class="dish-desc">Coca plana con pimientos, tomates y cebollas frescas. Perfecta en verano, cuando las verduras están en su punto.</p>
+      </div>
+    </div>
+  </div>
+  <div class="gastro-text reveal">
+    <span class="section-tag">Sabores de la Isla</span>
+    <h2>Una cocina con<br><em>alma propia</em></h2>
+    <p>La gastronomía mallorquina es el reflejo de una cultura centenaria: productos del huerto y del mar, recetas transmitidas de generación en generación y la influencia árabe, catalana y castellana que ha dado a la cocina balear su carácter único. El aceite de oliva virgen extra de la Tramuntana, los vinos de Binissalem y los embutidos artesanos son los pilares de esta cocina genuina.</p>
+    <p style="margin-top:1rem;">Los mercados locales —como el de Sóller los sábados o el de Sineu los miércoles— son el mejor lugar para descubrir productores y probarlo todo de primera mano.</p>
+  </div>
+</section>
+
+<!-- INFO PRÁCTICA -->
+<section class="practical" id="practica">
+  <div class="section-header reveal">
+    <span class="section-tag">Viaja Bien</span>
+    <h2>Información <em>práctica</em></h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="practical-grid">
+    <div class="prac-card reveal">
+      <div class="prac-icon">✈️</div>
+      <div class="prac-title">Cómo llegar</div>
+      <ul class="prac-list">
+        <li>Aeropuerto de Palma de Mallorca (PMI), uno de los más concurridos de Europa</li>
+        <li>Vuelos directos desde toda España y Europa (Iberia, Vueling, Ryanair, easyJet)</li>
+        <li>Ferry desde Barcelona (8h), Valencia (8h) y Denia (5h) con Baleària o Trasmediterránea</li>
+        <li>Ferry rápido Barcelona–Palma en unas 4h</li>
+      </ul>
+    </div>
+    <div class="prac-card reveal">
+      <div class="prac-icon">🚗</div>
+      <div class="prac-title">Moverse por la isla</div>
+      <ul class="prac-list">
+        <li>Coche de alquiler: la opción más flexible (desde 25€/día)</li>
+        <li>Red de autobuses TIB conecta los principales municipios</li>
+        <li>Tren histórico Palma–Sóller (recomendado como experiencia)</li>
+        <li>Bicicleta eléctrica para rutas de interior y costeras</li>
+        <li>Taxis y VTCs disponibles en toda la isla</li>
+      </ul>
+    </div>
+    <div class="prac-card reveal">
+      <div class="prac-icon">💡</div>
+      <div class="prac-title">Consejos útiles</div>
+      <ul class="prac-list">
+        <li>Moneda: Euro (€). Tarjetas aceptadas en casi todos los sitios</li>
+        <li>Idiomas: castellano y mallorquín (variante del catalán)</li>
+        <li>Cap de Formentor: en verano acceso restringido, ir en transporte público</li>
+        <li>Reservar restaurantes con antelación en temporada alta (jun–sep)</li>
+        <li>Muchas calas solo son accesibles a pie o en barco — ¡vale la pena!</li>
+        <li>El interior de la isla es menos turístico y muy auténtico</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TEMPORADAS -->
+<section class="seasons">
+  <div class="section-header seasons-header reveal">
+    <span class="section-tag" style="color:var(--gold)">¿Cuándo viajar?</span>
+    <h2>Mallorca en <em style="color:var(--turquoise);">cada estación</em></h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="season-grid">
+    <div class="season reveal">
+      <div class="season-icon">🌸</div>
+      <div class="season-name">Primavera</div>
+      <div class="season-months">Marzo · Abril · Mayo</div>
+      <p class="season-text">La mejor época para senderismo y ciclismo. Almendros en flor en febrero, paisajes verdes y temperaturas perfectas. Poca afluencia turística.</p>
+      <span class="season-temp">18–23°C</span>
+    </div>
+    <div class="season reveal">
+      <div class="season-icon">☀️</div>
+      <div class="season-name">Verano</div>
+      <div class="season-months">Junio · Julio · Agosto</div>
+      <p class="season-text">Temporada alta. Playas llenas, ambiente festivo, mercados nocturnos y la isla en todo su esplendor marino. Reserva con meses de antelación.</p>
+      <span class="season-temp">28–34°C</span>
+    </div>
+    <div class="season reveal">
+      <div class="season-icon">🍂</div>
+      <div class="season-name">Otoño</div>
+      <div class="season-months">Sept · Oct · Nov</div>
+      <p class="season-text">Temporada ideal: el mar aún está cálido, los precios bajan y la isla recupera su calma. Septiembre es especialmente mágico. Vendimia en las bodegas.</p>
+      <span class="season-temp">20–27°C</span>
+    </div>
+    <div class="season reveal">
+      <div class="season-icon">❄️</div>
+      <div class="season-name">Invierno</div>
+      <div class="season-months">Dic · Ene · Feb</div>
+      <p class="season-text">Mallorca sin turistas: precios bajos, pueblos auténticos y una luz especial. Ideal para cultura, gastronomía, senderismo y los almendros en flor en enero–febrero.</p>
+      <span class="season-temp">12–17°C</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">Mallorca</span>
+  <p>La Perla del Mediterráneo · Islas Baleares · España</p>
+  <p style="margin-top:0.5rem;opacity:0.5;">Guía de viaje © 2026</p>
+</footer>
+
+<script>
+  // Particles
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.cssText = `
+      left: ${Math.random() * 100}%;
+      top: ${Math.random() * 100}%;
+      --dur: ${3 + Math.random() * 4}s;
+      --delay: ${Math.random() * 5}s;
+    `;
+    container.appendChild(p);
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
